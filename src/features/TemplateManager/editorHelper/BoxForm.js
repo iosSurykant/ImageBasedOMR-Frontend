@@ -237,8 +237,8 @@ const MappingForm = () => {
                   type="text"
                   className="form-control shadow-none"
                   placeholder="e.g. #"
-                  name="blankOutputSymbol"
-                  value={formData.blankOutputSymbol || ''}
+                  name="blankOuputSymbol"
+                  value={formData.blankOuputSymbol || ''}
                   onChange={handleChange}
                 />
               </div>
@@ -252,6 +252,7 @@ const MappingForm = () => {
                   type="text"
                   className="form-control shadow-none"
                   placeholder="e.g. *"
+                  required
                   name="multipleBubbleOutput"
                   value={formData.multipleBubbleOutput || ''}
                   onChange={handleChange}
@@ -263,8 +264,8 @@ const MappingForm = () => {
                   type="text"
                   className="form-control shadow-none"
                   placeholder="e.g. #"
-                  name="blankOutputSymbol"
-                  value={formData.blankOutputSymbol || ''}
+                  name="blankOuputSymbol"
+                  value={formData.blankOuputSymbol || ''}
                   onChange={handleChange}
                 />
               </div>
@@ -309,7 +310,7 @@ const MappingForm = () => {
             </div>
           </div>
 
-          {formData.fieldValue === "custom" && (
+          {formData.fieldValue === "Custom" && (
             <div className="mb-3">
               <label className="form-label small text-muted font-weight-bold">Custom Value</label>
               <input

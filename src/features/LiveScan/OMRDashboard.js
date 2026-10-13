@@ -14,6 +14,8 @@ export default function OMRScanningDashboard() {
   const params = new URLSearchParams(window.location.search);
   const totalCount = parseInt(params.get("timgs"), 10);
   const tstName = params.get("tstName");
+  const Sr = parseInt(params.get("Sr"), 10);
+  // console.log(Sr)
   const tId = params.get("tId");
 
   const [processedCount, setProcessedCount] = useState(0);
@@ -108,7 +110,8 @@ export default function OMRScanningDashboard() {
         action: "process",
         folderPath: folderPath,
         idTemp: idTemp,
-        token: localStorage.getItem("token")
+        token: localStorage.getItem("token"),
+        testId:Sr
       });
 
       console.log(

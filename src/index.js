@@ -16,7 +16,7 @@ import "./App.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-import DataProviderOne from "./context/DataProvider";
+// import DataProviderOne from "./context/DataProvider";
 
 import { ScanProvider } from "./context/ScanningContext";
 
@@ -59,7 +59,7 @@ fetch("/config.json")
     root.render(
       <BrowserRouter>
         <ScanProvider>
-          <DataProviderOne>
+          {/* <DataProviderOne> */}
             <Provider store={store}>
               <>
                 <App />
@@ -74,7 +74,7 @@ fetch("/config.json")
                 />
               </>
             </Provider>
-          </DataProviderOne>
+          {/* </DataProviderOne> */}
         </ScanProvider>
       </BrowserRouter>
     );

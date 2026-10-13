@@ -9,13 +9,13 @@ const initializeUrls = async () => {
     // User Related
     CREATE_USER: `${baseUrl}api/userAuth/SignUp`,
     CREATE_USER_WITH_OTP: `${baseUrl}api/userAuth/SignUpMob`,
-    OTP_VERIFY:`${baseUrl}api/userAuth/Verify`,
-    LOGIN_VIA_OTP:`${baseUrl}api/userAuth/ForgetRequest`,
+    OTP_VERIFY: `${baseUrl}api/userAuth/Verify`,
+    LOGIN_VIA_OTP: `${baseUrl}api/userAuth/ForgetRequest`,
     UPDATE_USER: `${baseUrl}api/userAuth/Update`,
     GET_USERS: `${baseUrl}api/userAuth/GetList`,
     DELETE_USER: `${baseUrl}api/userAuth/DeleteEmp`,
     LOG_OUT: `${baseUrl}api/userAuth/DeviceLogOut`,
-    REFERESH_TOKEN:`${baseUrl}api/userAuth/RefreshToken`,
+    REFERESH_TOKEN: `${baseUrl}api/userAuth/RefreshToken`,
 
     // PROFILE
     UPDATE_PROFILE: `${baseUrl}api/userAuth/updateProfiles`,
@@ -23,7 +23,7 @@ const initializeUrls = async () => {
     // QR endpoint
     CREATE_QR_ENDPOINT: `${baseUrl}api/auth/qr/create`,
     UPLOAD_IMAGES_FILE: `${baseUrl}api/Template/upload`,
-    
+
     // Template Manager
     GET_ALL_TEMPLATE: `${baseUrl}api/Template/List_ImeTemp`,
     GET_LAYOUT_DATA: `${baseUrl}api/Template/Single_ImeTem`,
@@ -33,13 +33,26 @@ const initializeUrls = async () => {
     GET_TEMPLATE_IMAGE: `${baseUrl}GetTemplateImage`,
     GET_TEMPLATE_CSV: `${baseUrl}GetTemplateCSV`,
 
-    
+
     // TEST MODULE
     CREATE_TEST: `${baseUrl}api/Template/CreateTest`,
     DELETE_TEST: `${baseUrl}api/Template/DeleteTest`,
-    GET_TEST_LIST:`${baseUrl}api/Template/GetTestEmp`,
+    GET_TEST_LIST: `${baseUrl}api/Template/GetTestEmp`,
     UPDATE_TEST: `${baseUrl}api/Template/UpdateTest`,
-    
+
+    // Pre-Design
+    PD_CREATE: `${baseUrl}api/CustomImg_Temp/CreateImgTemplate`,
+    PD_UPDATE: `${baseUrl}api/CustomImg_Temp/UpdateImgTemplate`,
+    PD_VIEW: `${baseUrl}api/CustomImg_Temp/ViewImgTempale`,
+    PD_DELETE: `${baseUrl}api/CustomImg_Temp/DeleteImgTempale`,
+
+    // Template Builder
+    TB_GET: `${baseUrl}api/CustomImg_Temp/getimgtempDes`,
+    TB_SAVE: `${baseUrl}api/CustomImg_Temp/createimgtempDes`,
+    TB_DELETE: "api/CustomImg_Temp/DeleteimgtempDes",
+
+
+
     GET_USER_ROLES: `${baseUrl}GetUserRole`,
     GET_PROCESS_DATA: `${baseUrl}ProcessData`,
     SCAN_FILES: `${baseUrl}api/OmrProcessing/process-omr`,
@@ -73,9 +86,10 @@ const initializeUrls = async () => {
     TOTAL_SCANNING: `${baseUrl}api/showRecord/Dash_AllRec`,
     ACCURACY_RATE: `${baseUrl}api/showRecord/Dash_Avrage`,
 
-    //Result Generation and Merge Csv
+     //Result Generation and Merge Csv
     GETCSVHEADER: `${baseUrl}api/OmrProcessing/GetCSVHeader`,
     GENERATE_RESULT: `${baseUrl}api/AmityDemand/GenerateResultExcel`,
+    GENERATE_RESULT_EXCEL2: `${baseUrl}api/ResultGenration/GenerateResultExcel2`,
     MERGECSV: `${baseUrl}api/AmityDemand/MargeCSV`,
     GET_DB_DATA: `${baseUrl}api/showRecord/GetDB_Rec`,
     DELETE_DB_DATA: `${baseUrl}api/showRecord/Delete_Rec`,
@@ -90,7 +104,7 @@ const initializeUrls = async () => {
 
     //Payment Api
     PAYMENT: `${baseUrl}api/Payments/create-order`,
-    PAYMENT_VERIFICATION:`${baseUrl}api/Payments/verify`,
+    PAYMENT_VERIFICATION: `${baseUrl}api/Payments/verify`,
     PAYMENT_HISTORY: `${baseUrl}api/Wallet/PaymentHistory`,
 
     MAIN_URL: baseUrl,

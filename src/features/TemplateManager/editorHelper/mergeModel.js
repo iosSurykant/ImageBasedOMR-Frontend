@@ -48,13 +48,18 @@ const MergeModal = ({ isOpen = true, onClose }) => {
             return;
         }
 
-        const selectedBoxes = boxes.filter((b) => selectedBoxIds.includes(b.id));
+        const selectedBoxes = boxes.filter((b) =>
+            selectedBoxIds.includes(b.id)
+        );
+
 
         const mergedFields = selectedBoxes.map((box) => ({
             ...box,
-            subName: box.subName || box.fieldName,
-            masterName: trimmedMasterName,
-        }));
+            subName: box.fieldName,
+            fieldName:trimmedMasterName,
+            mergedInto: trimmedMasterName,
+            isMerged: true,
+        }));    
 
         const payload = {
             masterName: trimmedMasterName,
@@ -68,6 +73,7 @@ const MergeModal = ({ isOpen = true, onClose }) => {
         setMasterName('');
         setSelectedBoxIds([]);
         dispatch(isMergePanelOpen());
+
         if (onClose) onClose();
     };
 
@@ -180,7 +186,7 @@ const MergeModal = ({ isOpen = true, onClose }) => {
                                                         </td>
 
                                                         {/* Field Type Badge */}
-                                                        <td className="py-3 border-bottom" style={{ borderColor: '#F3F4F6', letterSpacing:"0.03em" }}>
+                                                        <td className="py-3 border-bottom" style={{ borderColor: '#F3F4F6', letterSpacing: "0.03em" }}>
                                                             <span style={{
                                                                 fontSize: '0.75rem', fontWeight: 600,
                                                                 color: box.fieldType?.includes('Form') ? '#CA8A04' : '#9333EA',
@@ -192,7 +198,7 @@ const MergeModal = ({ isOpen = true, onClose }) => {
                                                         </td>
 
                                                         {/* Group / Is Merged */}
-                                                        <td className="pe-4 py-3 border-bottom" style={{ color: '#9CA3AF', fontSize: '0.85rem', fontWeight: 500, borderColor: '#F3F4F6', letterSpacing:"1px" }}>
+                                                        <td className="pe-4 py-3 border-bottom" style={{ color: '#9CA3AF', fontSize: '0.85rem', fontWeight: 500, borderColor: '#F3F4F6', letterSpacing: "1px" }}>
                                                             {box?.isMerged ? <span className='px-2 py-1 rounded-lg bg-success text-white'>Yes</span> : <span className='px-2 py-1 rounded-lg bg-dark text-white'>No</span>}
                                                         </td>
                                                     </tr>

@@ -6,10 +6,13 @@ import { useNavigate } from "react-router-dom";
 import { FiUser, FiSettings, FiHelpCircle, FiLogOut } from 'react-icons/fi';
 import { toast } from "react-toastify";
 import { logout } from "helper/userManagment_helper";
+import { useScan } from "../../context/ScanningContext";
 
 const AdminNavbar = ({ brandText, isTabCollapsed, setIsTabCollapsed }) => {
   const navigate = useNavigate();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const { isLiveScanning, isScanning } = useScan();
+  const isScanningActive = isLiveScanning || isScanning;
   const userData = JSON.parse(localStorage.getItem("userData"));
   const role = userData?.role;
   const userName = userData?.userName;
@@ -41,14 +44,13 @@ const AdminNavbar = ({ brandText, isTabCollapsed, setIsTabCollapsed }) => {
 
   return (
     <nav
-      className="navbar navbar-expand-lg navbar-light bg-white mt-4 pt-4 mr-4"
+      className="navbar navbar-expand-lg navbar-light bg-white mt-4 pt-4"
       style={{
         fontFamily: "outfit",
         borderTopRightRadius: "20px",
         borderTopLeftRadius: "20px",
         userSelect:"none"
-      }}
-    >
+      }} >
       <div className="container-fluid d-flex justify-content-between align-items-center">
         <div className="d-flex align-items-center" style={{ gap: "1rem" }}>
           <button
@@ -89,9 +91,13 @@ const AdminNavbar = ({ brandText, isTabCollapsed, setIsTabCollapsed }) => {
           {/* Notification Bell */}
           <span
             className="d-flex align-items-center justify-content-center position-relative"
-            style={{ width: "38px", height: "38px", cursor: "pointer" }}
-          >
-            <IoNotificationsOutline size={24} color="black" />
+            style={{
+              width: "38px",
+              height: "38px",
+              cursor: isScanningActive ? "not-allowed" : "pointer",
+              opacity: isScanningActive ? 0.5 : 1
+            }}>
+            <IoNotificationsOutline size={24} color={isScanningActive ? "#6b7280" : "black"} />
             <span
               className="position-absolute badge badge-danger rounded-circle p-0"
               style={{
@@ -109,8 +115,18 @@ const AdminNavbar = ({ brandText, isTabCollapsed, setIsTabCollapsed }) => {
           {/* User Profile Area */}
           <div
             className="d-flex"
-            style={{ gap: "8px", cursor: "pointer", position: "relative" }}
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
+            style={{
+              gap: "8px",
+              cursor: isScanningActive ? "not-allowed" : "pointer",
+              position: "relative",
+              opacity: isScanningActive ? 0.5 : 1,
+              zIndex: "99999"
+            }}
+            onClick={() => {
+              if (!isScanningActive) {
+                setIsDropdownOpen(!isDropdownOpen);
+              }
+            }}>
             <img
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80"
               alt="Avatar"

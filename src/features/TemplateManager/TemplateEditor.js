@@ -344,7 +344,6 @@ const TemplateEditor = () => {
     setBoxGeometry({});
   }, [scale, jsonData, dispatch]);
 
-
   const getBoxGeometry = (box) =>
     boxGeometry[box.id] || {
       x: box.x,
@@ -445,22 +444,21 @@ const TemplateEditor = () => {
         ]
         : [];
 
-    const referenceCoordinate =
-      selectedReferences.length > 0
-        ? selectedReferences.map(([position, point]) => ({
-          position,
-          width: toImg(point.width),
-          height: toImg(point.height),
-          x: toImg(point.x),
-          y: toImg(point.y),
-        }))
-        : [];
+    const referenceCoordinate = selectedReferences.length > 0
+      ? selectedReferences.map(([position, point]) => ({
+        position,
+        width: toImg(point.width),
+        height: toImg(point.height),
+        x: toImg(point.x),
+        y: toImg(point.y),
+      }))
+      : [];
 
 
     const templateData = {
       name: fileName,
       fields,
-      mergedFields: mergeFields,
+      mergedfields: mergeFields,
       referncefield,
       referenceCoordinate,
     };
@@ -583,16 +581,7 @@ const TemplateEditor = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [
-    zoomLevel,
-    selectedBoxId,
-    boxes,
-    boxGeometry,
-    dispatch,
-    isPanMode,
-    activeSkewCorner,
-    skewData,
-  ]);
+  }, [zoomLevel, selectedBoxId, boxes, boxGeometry, dispatch, isPanMode, activeSkewCorner, skewData,]);
 
   // MOUSE PAN
   const handleMouseDown = (e) => {
@@ -606,29 +595,75 @@ const TemplateEditor = () => {
   };
 
   // ALT + MOUSE WHEEL ZOOM
+  // Zoom in toward cursor; zoom out toward canvas center
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
     const handleWheel = (e) => {
       if (!e.altKey) return;
+
       e.preventDefault();
+
       const ZOOM_STEP = 10;
+      const currentZoom = zoomLevel;
+
+      const nextZoom =
+        e.deltaY < 0
+          ? Math.min(currentZoom + ZOOM_STEP, 300)
+          : e.deltaY > 0
+            ? Math.max(currentZoom - ZOOM_STEP, 50)
+            : currentZoom;
+
+      if (nextZoom === currentZoom) return;
+
+      const zoomRatio = nextZoom / currentZoom;
+      let nextPosition;
 
       if (e.deltaY < 0) {
-        setZoomLevel((prev) => Math.min(prev + ZOOM_STEP, 300));
-      } else if (e.deltaY > 0) {
-        setZoomLevel((prev) => {
-          const nextZoom = Math.max(prev - ZOOM_STEP, 50);
-          if (nextZoom === 50) setPosition({ x: 0, y: 0 });
-          return nextZoom;
-        });
+        // ZOOM IN: Keep the mouse-pointed area pinned
+        const image = imageRef.current;
+
+        if (!image) return;
+
+        const rect = image.getBoundingClientRect();
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const mouseOffsetX = e.clientX - centerX;
+        const mouseOffsetY = e.clientY - centerY;
+
+        nextPosition = {
+          x: position.x + mouseOffsetX * (1 - zoomRatio),
+          y: position.y + mouseOffsetY * (1 - zoomRatio),
+        };
+      } else {
+        // ZOOM OUT: Gradually move the image toward the center
+        nextPosition = {
+          x: position.x * zoomRatio,
+          y: position.y * zoomRatio,
+        };
       }
+
+      // Fully center the canvas at minimum zoom
+      if (nextZoom === 50) {
+        nextPosition = { x: 0, y: 0 };
+      }
+
+      setPosition(nextPosition);
+      setZoomLevel(nextZoom);
     };
 
-    container.addEventListener('wheel', handleWheel, { passive: false });
-    return () => container.removeEventListener('wheel', handleWheel);
-  }, []);
+    container.addEventListener("wheel", handleWheel, {
+      passive: false,
+    });
+
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+    };
+  }, [zoomLevel, position]);
+
 
   const handleMouseMove = (e) => {
     if (!isDragging || !isPanMode) return;
@@ -672,6 +707,9 @@ const TemplateEditor = () => {
   // Rnd helper: keep sub-pixel precision (no Math.round before Redux)
   const px = (v) => parseFloat(v);
 
+  const zoomFactor = zoomLevel / 100;
+  const screenHandleSize = 10;
+
   return (
     <div style={{ backgroundColor: 'white', height: '100%' }}>
       {/* ACTION TOOLBAR */}
@@ -692,26 +730,13 @@ const TemplateEditor = () => {
             <GoArrowLeft size={22} />
           </button>
 
-          <div
-            className='d-flex align-items-center'
-            style={{ fontFamily: 'outfit', fontWeight: 600 }}
-          >
+          <div className='d-flex align-items-center' style={{ fontFamily: 'outfit', fontWeight: 600 }}>
             <h5 className='d-none d-lg-block text-dark mb-0 mr-2 text-nowrap'>
               Template Name
             </h5>
 
-            <span
-              className='form-control bg-white border-1 px-3'
-              style={{
-                borderRadius: '8px',
-                color: '#495057',
-                fontWeight: 500,
-                minWidth: '210px',
-                overflowX: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}
-            >
+            <span className='form-control bg-white border-1 px-3'
+              style={{ borderRadius: '8px', color: '#495057', fontWeight: 500, minWidth: '210px', overflowX: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', }}>
               {tempData?.data?.fileName}
             </span>
           </div>
@@ -722,15 +747,7 @@ const TemplateEditor = () => {
             type='button'
             onClick={startTour}
             title='Start Editor Tour'
-            className='btn btn-primary px-4 py-2 mr-3'
-            style={{
-              fontWeight: 500,
-              fontFamily: 'outfit',
-              backgroundColor: '#2563eb',
-              borderColor: '#2563eb',
-              borderRadius: '8px',
-            }}
-          >
+            className='btn btn-primary px-4 py-2 mr-3' style={{ fontWeight: 500, fontFamily: 'outfit', backgroundColor: '#2563eb', borderColor: '#2563eb', borderRadius: '8px', }}>
             Tutorial Tour
           </button>
 
@@ -799,7 +816,7 @@ const TemplateEditor = () => {
           className='position-relative bg-white shadow-lg rounded p-2'
           style={{
             maxWidth: '450px',
-            transform: `translate(${position.x}px, ${position.y}px) scale(${zoomLevel / 100})`,
+            transform: `translate(${position.x}px, ${position.y}px) scale(${zoomFactor})`,
             transformOrigin: 'center center',
             transition: isDragging ? 'none' : 'transform 0.1s ease-out', userSelect: 'none', display: 'inline-block',
           }}>
@@ -820,49 +837,94 @@ const TemplateEditor = () => {
               Object.entries(skewData).map(([corner, point]) => {
                 if (!point?.selected) return null;
 
+                const handleSize = screenHandleSize / zoomFactor;
+
+                const isTinyBox =
+                  point.width * zoomFactor < screenHandleSize ||
+                  point.height * zoomFactor < screenHandleSize;
+
+                const handleOffset = isTinyBox ? -handleSize : -handleSize / 2;
+
+                const baseHandleStyle = {
+                  position: 'absolute',
+                  width: `${handleSize}px`,
+                  height: `${handleSize}px`,
+                  backgroundColor: 'transparent',
+                  border: 'none',
+                  borderRadius: '50%',
+                  boxSizing: 'border-box',
+                  zIndex: 1001,
+                  pointerEvents: 'auto',
+                };
+
+                const resizeHandleStyles = {
+                  topLeft: {
+                    ...baseHandleStyle,
+                    left: `${handleOffset}px`,
+                    top: `${handleOffset}px`,
+                    cursor: 'nwse-resize',
+                  },
+                  topRight: {
+                    ...baseHandleStyle,
+                    right: `${handleOffset}px`,
+                    top: `${handleOffset}px`,
+                    cursor: 'nesw-resize',
+                  },
+                  bottomLeft: {
+                    ...baseHandleStyle,
+                    left: `${handleOffset}px`,
+                    bottom: `${handleOffset}px`,
+                    cursor: 'nesw-resize',
+                  },
+                  bottomRight: {
+                    ...baseHandleStyle,
+                    right: `${handleOffset}px`,
+                    bottom: `${handleOffset}px`,
+                    cursor: 'nwse-resize',
+                  },
+                };
+
                 return (
                   <Rnd
                     key={corner}
-                    onMouseDown={() => setActiveSkewCorner(corner)}
-                    position={{ x: point.x, y: point.y }}
-                    size={{ width: point.width, height: point.height }}
-                    scale={zoomLevel / 100}
-                    bounds='parent'
+                    position={{ x: point.x, y: point.y, }}
+                    size={{ width: point.width, height: point.height, }}
+                    scale={zoomFactor}
+                    bounds="parent"
                     disableDragging={isPanMode}
-                    enableResizing={
-                      isPanMode
-                        ? false
-                        : {
-                          top: false,
-                          right: false,
-                          bottom: false,
-                          left: false,
-                          topRight: true,
-                          bottomRight: true,
-                          bottomLeft: true,
-                          topLeft: true,
-                        }
-                    }
+                    enableResizing={isPanMode ? false : { top: false, right: false, bottom: false, left: false, topRight: true, bottomRight: true, bottomLeft: true, topLeft: true, }}
+                    resizeHandleStyles={resizeHandleStyles}
+                    onMouseDown={() => {
+                      if (!isPanMode) {
+                        setActiveSkewCorner(corner);
+                        dispatch(selectBox(null));
+                      }
+                    }}
                     style={{
-                      backgroundColor: 'rgba(255, 193, 7, 0.65)',
-                      border: '1px solid #dc3545',
+                      backgroundColor: activeSkewCorner === corner
+                        ? 'rgba(37, 99, 235, 0.45)'   // Blue when active
+                        : 'rgba(255, 193, 7, 0.45)',  // Yellow when inactive
+                      border: `1px solid ${activeSkewCorner === corner
+                        ? '#2563eb'                   // Blue border when active
+                        : '#dc3545'}`,                // Red border when inactive
                       boxSizing: 'border-box',
                       zIndex: 900,
                       pointerEvents: isPanMode ? 'none' : 'auto',
                     }}
+
                     onDragStop={(e, d) => {
-                      dispatch(updateSkewPosition({ corner, x: d.x, y: d.y }));
+                      dispatch(updateSkewPosition({ corner, x: d.x, y: d.y, }));
                     }}
                     onResizeStop={(e, direction, ref, delta, pos) => {
                       dispatch(
                         updateSkewDimensions({
                           corner,
-                          width: px(ref.style.width),
-                          height: px(ref.style.height),
+                          width: parseFloat(ref.style.width),
+                          height: parseFloat(ref.style.height),
                           x: pos.x,
                           y: pos.y,
                           selected: point.selected,
-                        }),
+                        })
                       );
                     }}
                   />
@@ -1016,12 +1078,12 @@ const TemplateEditor = () => {
 
         {/* FORM */}
         <div
-          style={{ height: '100%', width: '350px', zIndex: '1000', position: 'absolute', top: '0px', right: '0px', pointerEvents: isFormOpen ? 'auto' : 'none', }}>
+          style={{ height: '77%', width: '350px', zIndex: '1000', position: 'fixed', bottom: '70px', right: '50px', pointerEvents: isFormOpen ? 'auto' : 'none', }}>
           {isFormOpen && <MappingForm />}
         </div>
 
         {/* Merge Panel */}
-        <div style={{ zIndex: '1000', position: 'absolute', top: '50px', pointerEvents: isMergePanel ? 'auto' : 'none', }}>
+        <div style={{ zIndex: '9999', position: 'absolute', top: '50px', pointerEvents: isMergePanel ? 'auto' : 'none', }}>
           {isMergePanel && <MergeModal />}
         </div>
       </div>

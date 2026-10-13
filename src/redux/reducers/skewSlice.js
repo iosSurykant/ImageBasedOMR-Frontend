@@ -3,10 +3,10 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
     isPanelOpen: false,
     skewData: {
-        "topLeft": { selected: false, x: 20, y: 20, width: 20, height: 10, position: "topLeft" },
-        "bottomLeft": { selected: false, x: 20, y: 500, width: 20, height: 10, position: "bottomLeft" },
-        "topRight": { selected: false, x: 400, y: 20, width: 20, height: 10, position: "topRight" },
-        "bottomRight": { selected: false, x: 400, y: 500, width: 20, height: 10, position: "bottomRight" },
+        "topLeft": { selected: false, x: 20, y: 20, width: 20, height: 20, position: "topLeft" },
+        "bottomLeft": { selected: false, x: 20, y: 500, width: 20, height: 20, position: "bottomLeft" },
+        "topRight": { selected: false, x: 400, y: 20, width: 20, height: 20, position: "topRight" },
+        "bottomRight": { selected: false, x: 400, y: 500, width: 20, height: 20, position: "bottomRight" },
     },
 };
 
@@ -31,7 +31,6 @@ const skewSlice = createSlice({
 
         updateSkewPosition: (state, action) => {
             const { corner, x, y } = action.payload;
-            console.log(corner, x, y)
             if (state.skewData[corner]) {
                 state.skewData[corner].x = x;
                 state.skewData[corner].y = y;

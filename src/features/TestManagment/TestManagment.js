@@ -169,9 +169,8 @@ const TestManagementList = () => {
     };
 
     const handleNaviage = (rowData) => {
-        navigate(`/app/omr-dashboard?tstId=${rowData?.testId}&tstName=${rowData?.testName}&tId=${rowData?.templateId}&timgs=${rowData.totalImages}`);
+        navigate(`/app/omr-dashboard?tstId=${rowData?.testId}&tstName=${rowData?.testName}&tId=${rowData?.templateId}&timgs=${rowData.totalImages}&Sr=${rowData.sr}`);
     };
-
 
     // --- Style Objects ---
     const containerStyle = { backgroundColor: '#ffffff', borderRadius: '12px', border: '1px solid #eff2f5', fontFamily: 'Inter, "Outfit", sans-serif', padding: '24px', boxShadow: '0px 0px 20px 0px rgba(76, 87, 125, 0.02)' };
@@ -191,7 +190,7 @@ const TestManagementList = () => {
     // Status badges
     const badgeBaseStyle = { padding: '5px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: '500', display: 'inline-block', minWidth: '70px', textAlign: 'center', letterSpacing: "0.5px" };
     const badgeCompleteStyle = { ...badgeBaseStyle, backgroundColor: '#B8C3FF', color: '#000000' };
-    const badgePendingStyle = { ...badgeBaseStyle, backgroundColor: '#E0E0E0', color: '#4A4A4A' };
+    const badgePendingStyle = { ...badgeBaseStyle, backgroundColor: '#E0E0E0', color: '#4A4A4A', letterSpacing:"0.7px" };
     const badgeActiveStyle = { ...badgeBaseStyle, backgroundColor: '#d5f5e3', color: '#11a355' };
 
     // Action buttons

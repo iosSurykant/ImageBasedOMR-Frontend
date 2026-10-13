@@ -1,12 +1,6 @@
 import { useEffect, useRef, useCallback } from "react";
 
-export function useWebSocket({
-    baseUrl,
-    onMessage,
-    onError,
-    onOpen,
-    onClose,
-}) {
+export function useWebSocket({ baseUrl, onMessage, onError, onOpen, onClose, }) {
     const wsRef = useRef(null);
     const mountedRef = useRef(true);
 
@@ -32,9 +26,7 @@ export function useWebSocket({
         onCloseRef.current = onClose;
     }, [onClose]);
 
-    // --------------------------------------------------
     // CONNECT
-    // --------------------------------------------------
 
     const connect = useCallback(() => {
         if (!baseUrl) {
@@ -59,9 +51,7 @@ export function useWebSocket({
 
             wsRef.current = ws;
 
-            // --------------------------------------------------
             // OPEN
-            // --------------------------------------------------
 
             ws.onopen = () => {
                 console.log("[LiveScan WS] Connected");
@@ -69,9 +59,7 @@ export function useWebSocket({
                 onOpenRef.current?.();
             };
 
-            // --------------------------------------------------
             // MESSAGE
-            // --------------------------------------------------
 
             ws.onmessage = (event) => {
                 let data;
@@ -95,10 +83,7 @@ export function useWebSocket({
                 onMessageRef.current?.(data);
             };
 
-            // --------------------------------------------------
             // ERROR
-            // --------------------------------------------------
-
             ws.onerror = (error) => {
                 console.error(
                     "[LiveScan WS] Error:",
@@ -108,10 +93,7 @@ export function useWebSocket({
                 onErrorRef.current?.(error);
             };
 
-            // --------------------------------------------------
             // CLOSE
-            // --------------------------------------------------
-
             ws.onclose = (event) => {
                 console.log(
                     "[LiveScan WS] Closed:",
@@ -131,10 +113,7 @@ export function useWebSocket({
         }
     }, [baseUrl]);
 
-    // --------------------------------------------------
     // CONNECT ON MOUNT
-    // --------------------------------------------------
-
     useEffect(() => {
         mountedRef.current = true;
 
@@ -150,10 +129,7 @@ export function useWebSocket({
         };
     }, [connect]);
 
-    // --------------------------------------------------
     // INTERNAL SEND FUNCTION
-    // --------------------------------------------------
-
     const sendMessage = useCallback((data) => {
         const ws = wsRef.current;
 
@@ -195,25 +171,11 @@ export function useWebSocket({
         }
     }, []);
 
-    // --------------------------------------------------
-    // GO / START SCANNING
-    // --------------------------------------------------
-    // Backend expects:
-    //
-    // {
-    //     action: "process",
-    //     folderPath: "EmpId/TestCaseName",
-    //     idTemp: 123
-    // }
-
     const goScan = useCallback((data = {}) => {
         return sendMessage(data);
     }, [sendMessage]);
 
-    // --------------------------------------------------
     // PAUSE
-    // --------------------------------------------------
-
     const pauseScan = useCallback((data = {}) => {
         return sendMessage({
             ...data,
@@ -221,10 +183,7 @@ export function useWebSocket({
         });
     }, [sendMessage]);
 
-    // --------------------------------------------------
     // RESUME
-    // --------------------------------------------------
-
     const resumeScan = useCallback((data = {}) => {
         return sendMessage({
             ...data,
@@ -232,10 +191,7 @@ export function useWebSocket({
         });
     }, [sendMessage]);
 
-    // --------------------------------------------------
     // STOP
-    // --------------------------------------------------
-
     const stopScan = useCallback((data = {}) => {
         return sendMessage({
             ...data,
@@ -243,14 +199,6 @@ export function useWebSocket({
         });
     }, [sendMessage]);
 
-    // --------------------------------------------------
     // RETURN
-    // --------------------------------------------------
-
-    return {
-        goScan,
-        pauseScan,
-        resumeScan,
-        stopScan,
-    };
+    return { goScan, pauseScan, resumeScan, stopScan, };
 }

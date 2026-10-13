@@ -192,27 +192,25 @@ const boxSlice = createSlice({
         saveMergeData: (state, action) => {
             const { mergedBoxes, masterName } = action.payload;
 
-            const childrenId = mergedBoxes.map((box) => box.id);
+            // Create a map for quick lookup of the prepared merged box data
+            const mergedBoxMap = new Map();
+            mergedBoxes.forEach((box) => mergedBoxMap.set(box.id, box));
 
+            state.boxes = state.boxes.map((box) => {
+                if (mergedBoxMap.has(box.id)) {
+                    return { ...mergedBoxMap.get(box.id) };
+                }
+                return box;
+            });
+
+            // Also update the merge‑tracking arrays as before
+            const childrenId = mergedBoxes.map((box) => box.id);
             state.mergefields.push({
                 mergeId: v4(),
                 mergedName: masterName,
                 childrenIds: childrenId,
             });
-
             state.mergeBoxes.push(mergedBoxes);
-
-            state.boxes = state.boxes.map((box) => {
-                if (childrenId.includes(box.id)) {
-                    return {
-                        ...box,
-                        isMerged: true,
-                        subName: box.subName || box.fieldName, // Preserves original name
-                        fieldName: masterName,
-                    };
-                }
-                return box;
-            });
         }
 
     },

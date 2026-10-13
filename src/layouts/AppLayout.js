@@ -15,6 +15,19 @@ const AppLayout = (props) => {
   const mainContent = useRef(null);
   const location = useLocation();
 
+  const [isTablet, setIsTablet] = useState(window.innerWidth < 992);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsTablet(window.innerWidth < 992);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+
   useEffect(() => {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -64,7 +77,7 @@ const AppLayout = (props) => {
         )}
 
         {/* Iska layout hamesha stable rahega */}
-        <div className="main-content flex-grow-1 d-flex flex-column"
+        <div className={`flex-grow-1 d-flex flex-column ${isTablet ? "mx-4" : "mr-4"}`}
           ref={mainContent}
           style={{ minHeight: '100vh', overflowY: 'auto', }} >
           <AdminNavbar
@@ -74,7 +87,7 @@ const AppLayout = (props) => {
             setIsTabCollapsed={setIsTabCollapsed}
           />
 
-          <div className="mr-4 pb-4 h-100 bg-white px-4 mb-4" style={{ overflowY: "auto", height: "calc(100vh - 64px)", scrollbarWidth: "none", borderBottomLeftRadius: "20px", borderBottomRightRadius: "20px" }}>
+          <div className=" pb-4 h-100 bg-white px-4 mb-4" style={{ overflowY: "auto", height: "calc(100vh - 64px)", scrollbarWidth: "none", borderBottomLeftRadius: "20px", borderBottomRightRadius: "20px" }}>
             <Routes>
               {getRoutes()}
               <Route path="*" element={<Navigate to="/app/index" replace />} />
