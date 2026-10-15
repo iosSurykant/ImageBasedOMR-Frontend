@@ -1,4 +1,3 @@
-import NormalHeader from "components/Headers/NormalHeader";
 import { addPackage } from "helper/Pricing_helper";
 import React, { useState } from "react";
 import { FaTrash, FaPlus, FaGripVertical, FaSpinner } from "react-icons/fa";
@@ -78,8 +77,6 @@ function CreateSubscription() {
 
   return (
     <div style={{ position: "relative" }}>
-      <NormalHeader />
-
       <div
         className="container"
         style={{ padding: "24px", position: "relative", top: "-100px" }}

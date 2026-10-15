@@ -1,6 +1,6 @@
 import React from "react";
 import { FiTrash2 } from "react-icons/fi";
-import ModalShell from "features/PreDesign/components/ModalShell"; 
+import ModalShell from "features/PreDesign/components/ModalShell"; // your shared modal (focus trap, Esc, scroll lock)
 import { C, S } from "../builderStyles";
 
 /** "Confirm Delete" dialog from the Figma. Used by the list and the detail page. */

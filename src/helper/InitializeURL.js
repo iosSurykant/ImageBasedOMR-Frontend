@@ -50,7 +50,12 @@ const initializeUrls = async () => {
     TB_GET: `${baseUrl}api/CustomImg_Temp/getimgtempDes`,
     TB_SAVE: `${baseUrl}api/CustomImg_Temp/createimgtempDes`,
     TB_DELETE: "api/CustomImg_Temp/DeleteimgtempDes",
+    TB_UPDATE: `${baseUrl}api/CustomImg_Temp/updateimgtempDes`,
 
+    //Data Finalization
+    DF_LIST: "api/DataFinalization/DataFinalGetList",
+    DF_REC_UPDATE: "api/DataFinalization/DataFinalRecUpdate",
+    DF_FINAL_UPDATE: "api/DataFinalization/DataFinaledUpdate",
 
 
     GET_USER_ROLES: `${baseUrl}GetUserRole`,
@@ -86,7 +91,7 @@ const initializeUrls = async () => {
     TOTAL_SCANNING: `${baseUrl}api/showRecord/Dash_AllRec`,
     ACCURACY_RATE: `${baseUrl}api/showRecord/Dash_Avrage`,
 
-     //Result Generation and Merge Csv
+    //Result Generation and Merge Csv
     GETCSVHEADER: `${baseUrl}api/OmrProcessing/GetCSVHeader`,
     GENERATE_RESULT: `${baseUrl}api/AmityDemand/GenerateResultExcel`,
     GENERATE_RESULT_EXCEL2: `${baseUrl}api/ResultGenration/GenerateResultExcel2`,

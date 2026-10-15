@@ -6,6 +6,7 @@ import { MdLogout } from "react-icons/md";
 import { logout } from "helper/userManagment_helper";
 import { toast } from "react-toastify";
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
+import IBO from "../../assets/App/IBO.png"
 
 const Sidebar = ({ routes }) => {
   const { isCollapsed, setIsCollapsed } = useScan()
@@ -46,7 +47,6 @@ const Sidebar = ({ routes }) => {
   };
 
   const userRole = getUserRole();
-
   const visibleRoutes = routes.filter(
     (route) =>
       route.showInSidebar === true &&
@@ -70,7 +70,6 @@ const Sidebar = ({ routes }) => {
         icon: route.icon || "▪️",
         children: [],
       };
-
       parentGroups.set(route.parent, parentItem);
       renderNavLinks.push(parentItem);
     }
@@ -101,10 +100,15 @@ const Sidebar = ({ routes }) => {
         setIsCollapsed(false);
       }
     };
-
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  useEffect(() => {
+    if (isCollapsed) {
+      setExpandedMenus({});
+    }
+  }, [isCollapsed]);
 
   useEffect(() => {
     snapToActive();
@@ -161,6 +165,11 @@ const Sidebar = ({ routes }) => {
             OMR
           </h5>
         )}
+
+        {/* <div style={{ width: "auto" }}>
+          <img src={IBO} alt="IBO Logo" />
+        </div> */}
+
 
         <button
           className="btn p-0 border-0 outline-none shadow-none mx-auto"

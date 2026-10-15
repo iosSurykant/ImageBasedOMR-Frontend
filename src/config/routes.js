@@ -42,8 +42,10 @@ import { ImInsertTemplate } from "react-icons/im";
 import { BsBarChart } from "react-icons/bs";
 import { IoPricetagsOutline } from "react-icons/io5";
 import { CiMenuFries } from "react-icons/ci";
-import { MdOutlineTaskAlt } from "react-icons/md";
+import { MdOutlineFactCheck, MdOutlineTaskAlt } from "react-icons/md";
 import OMRDashboard from "features/LiveScan/OMRDashboard";
+import DataFinalization from "../features/DataFinalization/DataFinalization";
+import FinalizationDetail from "../features/DataFinalization/FinalizationDetail";
 
 
 
@@ -177,6 +179,24 @@ const routes = [
     roles: [ADMIN, OPERATOR, MODERATOR],
   },
 
+  // DATA FINALIZATON--------------
+  {
+    path: "/data-finalization",
+    name: "Data Finalization",
+    icon: <MdOutlineFactCheck />,
+    component: DataFinalization,
+    layout: "/app",
+    showInSidebar: true,
+    roles: [ADMIN, OPERATOR, MODERATOR],
+  },
+  {
+    path: "/data-finalization/:id",
+    component: FinalizationDetail,
+    layout: "/app",
+    showInSidebar: false,
+    roles: [ADMIN, OPERATOR, MODERATOR],
+  },
+
   // RESULT GENERATION--------------
   {
     path: "/result-generation",
@@ -194,8 +214,6 @@ const routes = [
     showInSidebar: false,
     roles: [ADMIN, OPERATOR, MODERATOR],
   },
-
-
 
   {
     path: "/pricing",

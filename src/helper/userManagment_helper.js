@@ -1,3 +1,4 @@
+import axiosApi from "Interceptor/axios";
 import { post, del, get, put } from "./api_helper";
 import * as url from "./url_helper";
 
@@ -58,9 +59,7 @@ export const createUserWithOtp = async (data) => {
 export const verifyOtp = async (data) => {
   const { email: otpEmail, otp: otpCode } = data;
   const urls = await url.getUrls();
-  return post(
-    `${urls.OTP_VERIFY}?email=${otpEmail}&Otp=${otpCode}`,
-  );
+  return axiosApi.post(`${urls.OTP_VERIFY}?email=${otpEmail}&Otp=${otpCode}`);
 };
 
 export const sendLoginOtp = async ({email}) => {
@@ -71,8 +70,7 @@ export const sendLoginOtp = async ({email}) => {
 export const createQREndpoint = async (oldSessionId) => {
   const urls = await url.getUrls();
 
-  const query = oldSessionId ? `?sessionId=${encodeURIComponent(oldSessionId)}`
-    : "";
+  const query = oldSessionId ? `?sessionId=${encodeURIComponent(oldSessionId)}` : "";
 
   return post(`${urls.CREATE_QR_ENDPOINT}${query}`);
 };

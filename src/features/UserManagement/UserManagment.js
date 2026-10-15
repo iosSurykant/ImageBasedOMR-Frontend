@@ -106,7 +106,7 @@ export default function UserManagment() {
 
 
   // Shared Inline Styles
-  const cardStyle = { backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '24px' };
+  const cardStyle = { backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '24px', fontFamily: "outfit", };
   const textDarkBlue = { color: '#5A5A5A', fontWeight: '600' };
   const textLightGrey = { color: '#64748b' };
   const btnCreateStyle = { backgroundColor: '#2563eb', border: 'none', color: '#ffffff', fontWeight: '500', borderRadius: '8px', padding: '8px 20px', cursor: 'pointer' };
@@ -119,7 +119,6 @@ export default function UserManagment() {
   return (
     <>
       <div style={cardStyle}>
-
         {/* Header Actions */}
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
           <h4 className="mb-3 mb-md-0" style={{ ...textDarkBlue, margin: 0 }}>User List</h4>
@@ -218,7 +217,7 @@ export default function UserManagment() {
                         {user.role}
                       </span>
                     </td>
-                    <td style={tdStyle}><span style={textLightGrey}>{user.createdOn}</span></td>
+                    <td style={tdStyle}><span style={textLightGrey}>{user.dateTime}</span></td>
                     <td style={tdStyle}>
                       <span style={getStatusBadgeStyle(user.isLoggedIn)}>
                         {user.isLoggedIn ? "Active" : "Incomplete"}

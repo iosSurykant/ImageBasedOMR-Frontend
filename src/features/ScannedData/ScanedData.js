@@ -14,10 +14,10 @@ const getDBRecords = async (fileName = "") => {
 
 const COLUMNS = [
   { key: "folderName", label: "Test Name" },
-  { key: "templateId", label: "Template ID" },
+  // { key: "templateId", label: "Template ID" },
   // { key: "fileName", label: "File Name" },
   { key: "dateTime", label: "Date & Time" },
-  { key: "userId", label: "User ID" },
+  // { key: "userId", label: "User ID" },
   { key: "username", label: "Username", adminOnly: true },
   { key: "useremail", label: "User Email", adminOnly: true },
   { key: "userrole", label: "User Role", adminOnly: true },

@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import NormalHeader from "components/Headers/NormalHeader";
 import {
   fetchCsvHeader,
   generateResultExcel2,
@@ -29,6 +28,8 @@ const getNum = (q) => Number(String(q).replace(/\D/g, ""));
 const cleanHeader = (v) =>
   String(v).replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
 
+const isQuestionCol = (h) => /^q\d+$/i.test(h.trim());
+
 const getExt = (name = "") => name.slice(name.lastIndexOf(".")).toLowerCase();
 
 const formatSize = (bytes) =>
@@ -50,8 +51,8 @@ const normalizeTables = (res) => {
       const value = t?.fileName || t?.name || t?.tableName || t?.TABLE_NAME;
       if (!value) return null;
       const label =
-        t?.folderName && t?.dateTime
-          ? `${t.folderName} (${t.dateTime})`
+        t?.folderName
+          ? `${t.folderName}`
           : value;
       return { value, label };
     })
@@ -447,8 +448,10 @@ const ResultGenerateUI = () => {
       prev.includes(h) ? prev.filter((x) => x !== h) : [...prev, h],
     );
 
+  // Q1..Qn answer columns are never offered as key or extra columns.
+  const selectableColumns = tableColumns.filter((h) => !isQuestionCol(h));
   // The student key is added by the server, so it is not offered here.
-  const headerOptions = tableColumns.filter((h) => h !== selectedKey);
+  const headerOptions = selectableColumns.filter((h) => h !== selectedKey);
 
   const allHeadersChecked =
     headerOptions.length > 0 && extraHeaders.length === headerOptions.length;
@@ -498,8 +501,12 @@ const ResultGenerateUI = () => {
       formData.append("percentage", percentage);
       formData.append("grade", grade);
       // Comma-separated extra columns. The server already adds the student
-      // key as the first result column, so it is not sent here.
-      const headersToSend = extraHeaders.filter((h) => h !== selectedKey);
+      // key as the first result column, so it is not sent here. The Q columns
+      // are not shown as chips, but they are always sent so the result list can show them.
+      const headersToSend = [
+        ...extraHeaders.filter((h) => h !== selectedKey),
+        ...tableColumns.filter(isQuestionCol),
+      ];
       if (headersToSend.length > 0)
         formData.append("selectedHeaders", headersToSend.join(","));
 
@@ -547,15 +554,10 @@ const ResultGenerateUI = () => {
   // ── UI ─────────────────────────────────────────────────────────────────────
   return (
     <div className="result-page">
-      <NormalHeader />
 
       <div className="rg-wrap">
         <header className="rg-page-head">
           <h1 className="rg-page-title">Result generation</h1>
-          <p className="rg-page-sub">
-            Match scanned bubble sheets with an answer key, split the questions
-            into subjects and generate each student's marks.
-          </p>
         </header>
 
         <div className="rg-grid">
@@ -697,7 +699,7 @@ const ResultGenerateUI = () => {
                             ? "Loading columns…"
                             : "Select a column"}
                       </option>
-                      {tableColumns.map((h) => (
+                      {selectableColumns.map((h) => (
                         <option key={h} value={h}>
                           {h}
                         </option>
@@ -1046,6 +1048,7 @@ const ResultGenerateUI = () => {
           </aside>
         </div>
       </div>
+
     </div>
   );
 };

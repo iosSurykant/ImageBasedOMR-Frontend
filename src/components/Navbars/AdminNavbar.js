@@ -16,7 +16,7 @@ const AdminNavbar = ({ brandText, isTabCollapsed, setIsTabCollapsed }) => {
   const userData = JSON.parse(localStorage.getItem("userData"));
   const role = userData?.role;
   const userName = userData?.userName;
-  const Role = role.charAt(0).toUpperCase() + role.slice(1).toLowerCase();
+  const Role = role?.charAt(0).toUpperCase() + role?.slice(1).toLowerCase();
 
     const handleLogOut = async () => {
       if (!window.confirm("Are you sure you want to logout?")) return;

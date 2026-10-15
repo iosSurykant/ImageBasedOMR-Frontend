@@ -14,7 +14,6 @@ import { getPackages, deletePackage } from "helper/Pricing_helper";
 import { PricingCard } from "./pages/PricingCard";
 import { paymentHistory } from "helper/Pricing_helper";
 import PaymentHistory from "./pages/PaymentHistory";
-import NormalHeader from "components/Headers/NormalHeader";
 
 export default function PricingPlans() {
   const [plans, setPlans] = useState([]);
@@ -50,7 +49,6 @@ export default function PricingPlans() {
 
   return (
     <>
-      <NormalHeader />
       <Container
         maxWidth="lg"
         sx={{ bg: "white", position: "relative", zIndex: 1, mt: -18 }}

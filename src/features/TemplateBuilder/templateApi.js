@@ -228,7 +228,14 @@ export const saveTemplateLayout = async (layout) => {
   if (barcodeBlob) fd.append("TemplateBarcodeFile", barcodeBlob, barcodeName);
 
   const urls = await getUrls();
-  const res = await axiosApi.post(urls.TB_SAVE, fd);
+  let res;
+  if (layout.id) {
+    // Update existing template
+    res = await axiosApi.put(urls.TB_UPDATE, fd);
+  } else {
+    // Create new template
+    res = await axiosApi.post(urls.TB_SAVE, fd);
+  }
 
   const data = unwrap(res.data);
   const returned = typeof data === "number" || typeof data === "string" ? data : pick(data, "id") ?? pick(res.data, "id");
