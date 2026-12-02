@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+.outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+html,
+body {
+  font-family: 'Outfit', sans-serif;
+}
+
+@theme {
+  --font-outfit: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Result generation palette (was --rg-* in ResultUI.css) */
+  --color-rg-ink: #172033;
+  --color-rg-muted: #667085;
+  --color-rg-line: #e4e8ef;
+  --color-rg-field: #cfd5e0;
+  --color-rg-field-hover: #aab3c5;
+  --color-rg-brand: #2457e6;
+  --color-rg-brand-dark: #1a44bd;
+  --color-rg-brand-soft: #eaf0ff;
+  --color-rg-ok: #12805c;
+  --color-rg-ok-soft: #e4f5ee;
+  --color-rg-danger: #c8352b;
+  --color-rg-danger-soft: #fdecea;
+  --color-rg-warn-soft: #fff6e0;
+  --color-rg-warn-line: #f0c36a;
+  --radius-rg: 14px;
+
+  /* Result list palette (was --rt-* in ResultList.css) */
+  --color-rt-ink: #1f2430;
+  --color-rt-body: #4b5563;
+  --color-rt-muted: #8a93a3;
+  --color-rt-line: #e6e9f0;
+  --color-rt-head: #f1f3fa;
+  --color-rt-brand: #3b5bdb;
+  --color-rt-brand-soft: #e8edff;
+  --color-rt-ok: #12a672;
+  --color-rt-bad: #e5484d;
+
+  /* Same widths your old @media queries used (use as max-tiny:, max-phone:, ...) */
+  --breakpoint-tiny: 400px;
+  --breakpoint-narrow: 576px;
+  --breakpoint-phone: 768px;
+  --breakpoint-tab: 992px;
+  --breakpoint-split: 1100px;
+  --breakpoint-laptop: 1200px;
+}
+
+/* Dropdown arrow for <select> (needs a data-URI, so it lives here, not in a class string) */
+@utility select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23667085' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+@theme {
+  --color-cd-brand: #2563eb;
+  --color-cd-ink: #1e293b;
+  --color-cd-muted: #64748b;
+  --color-cd-faint: #94a3b8;
+  --color-cd-line: #e2e8f0;
+  --color-cd-panel-line: #e8ecf3;
+  --color-cd-surface: #f8fafc;
+  --color-cd-danger: #dc3545;
+  --color-cd-canvas: #e9effd;
+  --color-cd-section: #0f9f6e;
+  --color-cd-chip: #ede9fe;
+  --color-cd-chip-ink: #6d28d9;
+  --color-cd-ok: #1c9a6c;
+  --color-cd-ok-bg: #e7f6ee;
+}
+
+@layer components {
+  .cd-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .cd-btn-primary,
+  .cd-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .cd-btn-primary {
+    background: linear-gradient(to left, #3969fe, #1047d5);
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    padding: 9px 18px;
+  }
+
+  .cd-btn-ghost {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 13px;
+    padding: 7px 14px;
+  }
+
+  .cd-btn-primary:disabled,
+  .cd-btn-ghost:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .cd-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e293b;
+  }
+
+  .cd-input {
+    width: 100%;
+    height: 42px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    background: #fafbfd;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #475569;
+    outline: none;
+  }
+
+  .cd-input:focus {
+    border-color: #2563eb;
+  }
+}
+
+/* loading skeleton of the template list */
+@keyframes cd-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.cd-sk {
+  background: linear-gradient(90deg, #eef1f6 25%, #f6f8fb 50%, #eef1f6 75%);
+  background-size: 800px 100%;
+  animation: cd-shimmer 1.3s infinite linear;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-sk {
+    animation: none;
+  }
+}
